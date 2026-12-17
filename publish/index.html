@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>逐昼 · 海上</title>
+  <link rel="stylesheet" href="./demo/sea/demo.css">
+</head>
+<body class="game-page">
+  <canvas id="cover" aria-hidden="true"></canvas>
+  <canvas id="flight" width="1280" height="720" tabindex="-1" aria-label="逐昼飞行画面" hidden></canvas>
+  <header>
+    <div id="signature"><svg viewBox="0 0 64 32"><path fill="currentColor" stroke="none" d="M0 2Q24 4 34 17Q47 6 64 7Q45 13 33 30Q21 12 0 2M11 12L21 17L29 28Z"/></svg>CobbWayne</div>
+    <button id="back" class="round" aria-label="返回标题" title="返回标题" hidden><svg viewBox="0 0 24 24"><path d="M10 5 3 12l7 7M4 12h17"/></svg></button>
+    <output id="score" hidden></output>
+    <button id="sound" class="round" aria-label="静音" title="静音" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path id="cross" d="m16 9 6 6m-6 0 6-6"/></svg></button>
+    <button id="full" class="round" aria-label="全屏" title="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+  </header>
+  <main id="menu">
+    <div class="english">CHASING DAYLIGHT</div>
+    <h1 aria-label="逐昼 · 海上">
+      <svg viewBox="0 0 456 184" aria-hidden="true">
+        <defs>
+          <linearGradient id="daylight" x2="0" y2="1">
+            <stop stop-color="#fff"/>
+            <stop offset=".55" stop-color="#fffdf6"/>
+            <stop offset="1" stop-color="#ffdfb9"/>
+          </linearGradient>
+        </defs>
+        <g fill="url(#daylight)">
+          <!-- 逐 -->
+          <path d="M53 12H185L180 16H53Z"/>
+          <path d="M115 14H129Q100 46 53 60Q90 41 115 14Z"/>
+          <path d="M98 37C124 57 132 90 127 122Q125 142 108 149Q106 142 88 135L110 139Q117 134 118 119Q124 75 96 39Z"/>
+          <path d="M111 56L116 63Q87 89 47 96Q86 79 111 56ZM121 81L124 90Q88 124 40 135Q88 113 121 81Z"/>
+          <path d="M168 40L178 46Q156 62 131 70Q151 57 168 40ZM129 70Q152 108 198 124L185 131Q145 110 129 70Z"/>
+          <path d="M6 9Q24 16 39 32L33 40Q25 24 6 9ZM1 74H32L28 145L19 150L23 78H1Z"/>
+          <path d="M0 165Q17 139 36 143C66 149 86 177 238 160C158 176 112 182 62 161Q23 143 0 165Z"/>
+          <!-- 昼 -->
+          <path d="M293 11H426L424 52H301Q296 87 258 111Q293 78 293 36ZM303 15L301 48H415L416 15Z" fill-rule="evenodd"/>
+          <path d="M370 51Q405 83 456 93L444 100Q398 86 364 51Z"/>
+          <path d="M307 81H403V147H307ZM316 85V143H394V85Z" fill-rule="evenodd"/>
+          <path d="M314 111H396V115H314ZM260 167H448L443 172H254Z"/>
+        </g>
+      </svg>
+      <span>海上</span>
+    </h1>
+    <div id="result" hidden><p>飞行完成</p><strong id="total"></strong></div>
+    <div class="actions">
+      <button id="start" disabled><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z"/></svg><span>加载中</span></button>
+      <button id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.4 12 14m0 3v.1"/></svg>操作说明</button>
+    </div>
+    <p id="status" role="status"></p>
+  </main>
+  <footer><svg viewBox="0 0 24 24"><path d="M9 17V6l11-3v12M9 10l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg><div>I Will Be There<small>Jason Ross &amp; Lauren Ray</small></div></footer>
+  <div id="touch" hidden><button id="lift">↑ 上升</button><button id="dash">冲刺</button></div>
+  <dialog aria-labelledby="guide">
+    <h2 id="guide">操作说明</h2>
+    <p><b>上升</b>按住 <kbd>W</kbd> 或 <kbd>↑</kbd>，松开下降。</p>
+    <p><b>节拍</b>穿过方块和菱形，从双线入口滑入轨道。</p>
+    <p><b>冲刺</b>进入跳板阴影，按 <kbd>空格</kbd> 穿过跳板。</p>
+    <p class="hint">触屏游玩时，横握设备，使用两侧的上升和冲刺按钮。</p>
+    <form method="dialog"><button>知道了</button></form>
+  </dialog>
+  <audio id="music" preload="auto"></audio>
+  <script type="module" src="./demo/sea/demo.mjs"></script>
+</body>
+</html>

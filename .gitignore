@@ -1,0 +1,5 @@
+# Local music and editable level packages are not part of the public web build.
+/musiclist/
+/levels/
+/demo/sea/*.notedash
+/逐昼-海上-Web.zip

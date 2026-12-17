@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>逐昼 · 关卡编辑器</title><link rel="stylesheet" href="./studio.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="./">逐昼 <span>关卡编辑器</span></a>
+    <div class="actions">
+      <button id="new" title="新建空白关卡">＋ 新建</button><button id="open">打开关卡包</button>
+      <button class="primary" id="save" title="保存到项目的 levels 文件夹">保存</button>
+      <a class="link" href="./">游戏 ↗</a>
+    </div>
+  </header>
+  <main class="studio">
+    <aside class="panel left">
+      <h2>关卡</h2>
+      <label>关卡名称<input id="title" maxlength="200"></label>
+      <label>曲目<select id="songs"></select></label>
+      <button id="audioImport">选择本地音频</button>
+      <div class="pair"><label>起点（秒）<input id="start" type="number" step=".001" min="0"></label><label>终点（秒）<input id="end" type="number" step=".001" min="0"></label></div>
+      <div class="pair"><label>BPM<input id="bpm" type="number" min="30" max="400" step=".01"></label><label>首拍（秒）<input id="phase" type="number" step=".001"></label></div>
+      <button id="setStartHeight" title="把当前试飞高度写入关卡包">设为开局高度</button>
+      <div class="panel-heading"><h2>场景</h2><button id="addScene" title="在当前场景后插入，最后一项可在尾部添加" aria-label="添加场景">＋</button></div>
+      <div id="scenes" class="scene-list"></div>
+      <div id="sceneFields"></div>
+    </aside>
+    <section class="center">
+      <div class="canvas-bar">
+        <div class="actions">
+          <button id="hand" class="primary">▶ 手动试飞</button><button id="pilot">▷ 人机试飞</button>
+          <button id="stop" disabled>■ 停止</button>
+          <button id="previewArt" aria-pressed="false">画面预览</button>
+          <button id="undo" title="撤销" aria-label="撤销">↶</button><button id="redo" title="重做" aria-label="重做">↷</button>
+        </div>
+        <output id="position">0:00.000</output>
+      </div>
+      <div class="screen" id="screen">
+        <canvas id="canvas" width="1280" height="720" tabindex="0" aria-label="关卡编辑画布"></canvas>
+        <div id="menu" class="context" hidden></div>
+      </div>
+      <div class="timeline">
+        <div class="seek"><button id="back" title="后退一小格" aria-label="后退">‹</button>
+          <input type="range" id="seek" min="0" step=".001" aria-label="歌曲进度">
+          <button id="forward" title="前进一小格" aria-label="前进">›</button>
+          <input type="number" id="time" min="0" step=".001" aria-label="游标秒数">
+        </div>
+        <div class="options">
+          <label class="inline"><input id="snap" type="checkbox" checked>吸附</label>
+          <label class="inline">网格<select id="division"><option value="1">1 拍</option><option value="2" selected>1/2 拍</option><option value="4">1/4 拍</option><option value="8">1/8 拍</option></select></label>
+          <label class="inline">视野<select id="zoom"><option value="4">4 秒</option><option value="8" selected>8 秒</option><option value="16">16 秒</option><option value="32">32 秒</option></select></label>
+          <label class="inline">试飞高度<input id="height" type="number" step="1"></label>
+          <button id="audition">试听</button>
+        </div>
+      </div>
+      <output id="status" class="status" role="status" aria-live="polite"></output>
+    </section>
+    <aside class="panel right">
+      <h2>道具</h2>
+      <div id="palette"></div>
+      <div class="panel-heading"><h2>选中项</h2><output id="count"></output></div>
+      <div class="actions compact">
+        <button id="batchSelect" aria-pressed="false" title="点击逐个增减，拖动框选">批量选择</button>
+        <button id="copy">复制</button><button id="paste">粘贴</button><button id="remove">删除</button>
+      </div>
+      <div id="inspector"></div>
+      <div class="panel-heading"><h2>特殊事件</h2><button id="addEvent" aria-label="添加特殊事件">＋</button></div>
+      <div id="events" class="scene-list"></div>
+    </aside>
+  </main>
+  <dialog id="dialog"><form method="dialog" id="form"><h2 id="dialogTitle"></h2><div id="fields"></div>
+    <div class="actions end"><button value="cancel" formnovalidate>取消</button><button class="primary" value="apply">应用</button></div>
+  </form></dialog>
+  <dialog id="levelDialog"><form method="dialog" id="levelForm">
+    <h2>打开关卡包</h2>
+    <label>levels 文件夹<select id="savedLevels" required></select></label>
+    <div class="actions end">
+      <button type="button" id="browsePackage">从电脑选择</button>
+      <button value="cancel" formnovalidate>取消</button>
+      <button class="primary" id="openSaved" value="open">打开</button>
+    </div>
+  </form></dialog>
+  <input id="packageFile" type="file" accept=".notedash" hidden>
+  <input id="audioFile" type="file" accept="audio/*,.flac,.mp3,.m4a,.wav,.ogg" hidden>
+  <audio id="music" preload="metadata"></audio>
+  <script type="module" src="./editor.mjs"></script>
+</body>
+</html>

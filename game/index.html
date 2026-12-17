@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>逐昼</title><link rel="stylesheet" href="./studio.css">
+</head>
+<body class="game-page">
+  <canvas id="game" width="1280" height="720" tabindex="-1" aria-label="游戏画面"></canvas>
+  <header class="bar game-bar"><strong class="brand">逐昼</strong><div class="actions">
+    <output id="score"></output><button id="back" hidden>返回大厅</button><button id="mute" aria-pressed="false">静音</button>
+    <a class="link" href="./editor.html">关卡编辑器 ↗</a>
+  </div></header>
+  <main id="lobby" class="game-lobby">
+    <h1 id="name">逐昼</h1><p id="song"></p>
+    <div class="actions"><button class="primary" id="play" disabled>开始飞行</button><button id="open">导入关卡</button></div>
+    <output id="message" role="status"></output>
+  </main>
+  <div id="mobile" class="game-touch" hidden><button id="touchLift">↑ 上升</button><button id="touchDash">冲刺</button></div>
+  <input id="file" type="file" accept=".notedash" hidden><audio id="music" preload="metadata"></audio>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
