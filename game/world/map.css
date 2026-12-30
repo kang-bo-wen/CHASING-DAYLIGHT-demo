@@ -1,0 +1,160 @@
+#world {
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 73% 64%, #39494e 0%, #243447 45%, #151e32 80%, #101929);
+}
+.game-page[data-screen="map"] header { left: auto; }
+#world[data-view="title"] #world-scene { pointer-events: none; }
+#world .world-tools,
+#world .world-panel,
+#world-list,
+#world-markers { transition: opacity .38s ease, visibility .38s; }
+#world[data-view="title"] :is(.world-tools,.world-panel,#world-list,#world-markers) {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+#world-scene, #world-markers, #world-scene canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#world-scene { touch-action: none; cursor: grab; }
+#world-scene:active { cursor: grabbing; }
+#world-overlay, #world-markers { pointer-events: none; }
+#world-scene.globe-fallback::before {
+  content: "";
+  position: absolute;
+  left: var(--fallback-x);
+  top: var(--fallback-y);
+  translate: -50% -50%;
+  width: var(--fallback-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 37% 36%, #476f76, #284654 55%, #172d3d 83%);
+  box-shadow: 0 0 32px #5baeff4a;
+}
+.world-tools {
+  position: absolute;
+  top: max(4.5vh, env(safe-area-inset-top), 16px);
+  left: var(--gutter);
+  display: flex;
+  gap: 8px;
+}
+#world-character { max-width: min(30vw, 180px); padding: 0 8px; border: 1px solid #ffffff38; color: #fff; background: #182634eb; border-radius: 8px; font: inherit; }
+.world-tools button { height: 42px; padding: 0 14px; border-radius: 8px; font-size: 13px; }
+.world-panel {
+  position: absolute;
+  left: var(--gutter);
+  top: 48%;
+  transform: translateY(-50%);
+  width: min(31vw, 365px);
+  padding: 25px;
+  background: linear-gradient(90deg,#151f33e8 30%,#151f33af 76%,#151f3300);
+  box-shadow: inset 2px 0 #e0c7a082;
+  text-shadow: 0 2px 9px #0b1323;
+}
+#world-region { margin: 0 0 9px; color: #cbdde1; font-size: 13px; letter-spacing: .21em; }
+#world-name { margin: 0; color: #fff4e3; font: 400 clamp(30px,4.5vw,62px)/1.13 "Noto Serif SC","Songti SC",STSong,SimSun,serif; letter-spacing: .14em; }
+#world-description { color: #d3ddea; line-height: 1.65; font-size: 14px; }
+#world-track { display: grid; gap: 5px; border-top: 1px solid #adcce940; padding-top: 14px; margin-top: 16px; font-family: Arial,sans-serif; }
+#world-track strong { font-size: 15px; }
+#world-track small { color: #bdcce0; }
+#world-result { color: #ffdcaa; font-size: 14px; margin-bottom: 0; }
+#world-planned { color: #cfb78e; font-size: 14px; margin-bottom: 0; }
+.world-fly { min-height: 44px; height: auto; padding: 11px 22px; border: none; border-radius: 10px; background: #fff1dc; color: #242c3f; font-weight: 650; margin-top: 19px; }
+.world-fly:enabled:hover { background: #fff9ed; }
+#world-status { color: #ffcfaa; font-size: 13px; margin: 10px 0 0; }
+#world-status:empty { display: none; }
+.world-pin {
+  pointer-events: auto;
+  position: absolute;
+  translate: -50% -50%;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+}
+.world-pin::before {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  rotate: 45deg;
+  background: #12314b;
+  border: 1px solid #c8e5f4;
+  box-shadow: 0 0 12px #91ceff9c;
+}
+.world-pin[aria-pressed=true]::before { background: #fff6e3; border-color: #fff6e3; box-shadow: 0 0 14px 4px #ffd5988c; }
+.world-pin span {
+  position: absolute;
+  left: 26px;
+  font-size: 12px;
+  white-space: nowrap;
+  border-radius: 5px;
+  padding: 4px 7px;
+  background: #091527dc;
+  box-shadow: 0 3px 13px #0208118a;
+}
+.world-pin:enabled:hover { transform: none; background: transparent; }
+#world-list {
+  position: absolute;
+  bottom: max(4vh,env(safe-area-inset-bottom),14px);
+  left: 50%;
+  translate: -50%;
+  display: flex;
+  gap: 5px;
+  max-width: calc(100% - 20px);
+  overflow: auto;
+  background: #192738dc;
+  border: 1px solid #beccd042;
+  border-radius: 11px;
+  padding: 5px;
+}
+.world-stop { border: 0; border-radius: 7px; height: 38px; padding: 0 17px; background: transparent; font-size: 13px; }
+.world-stop[aria-pressed=true] { background: #c6e4ff2e; color: #fff3d7; }
+#world-log { margin: 9px 0 0; min-height: 34px; height: auto; }
+#flight-log-text { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 52vh; overflow: auto; }
+#title-status { color: #ffcfaa; }
+#title-status:empty { display: none; }
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .world-panel { width: min(42vw,350px); padding: 12px 16px; top: 49%; }
+  #world-region { margin-bottom: 4px; }
+  #world-description { margin: 7px 0; }
+  #world-track { margin-top: 8px; padding-top: 7px; gap: 3px; }
+  .world-fly { margin-top: 9px; min-height: 34px; }
+  #world-list { left: auto; right: 14px; translate: none; }
+}
+@media (max-width: 760px) and (max-aspect-ratio: 1/1) {
+  #world-scene { clip-path: inset(0 0 41% 0); transition: clip-path .6s ease; }
+  #world[data-view="title"] #world-scene { clip-path: inset(0); }
+  .world-panel {
+    top: auto;
+    bottom: max(88px,calc(env(safe-area-inset-bottom) + 75px));
+    left: var(--gutter);
+    right: var(--gutter);
+    width: auto;
+    max-height: 49%;
+    overflow: auto;
+    transform: none;
+    padding: 16px;
+  }
+  #world-region { margin-bottom: 5px; }
+  #world-description { margin: 7px 0; }
+  #world-track { margin-top: 8px; padding-top: 7px; gap: 4px; }
+  .world-fly { margin-top: 10px; }
+  .world-stop { padding: 0 12px; }
+}
+@media (max-width: 520px) {
+  .world-tools { gap: 5px; }
+  .world-tools button { padding: 0 7px; font-size: 12px; }
+  #world-character { max-width: min(26vw, calc(100vw - 270px)); font-size: 13px; padding: 0 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #world, #world #world-scene,
+  #world :is(.world-tools,.world-panel,#world-list,#world-markers) { transition: none; }
+}

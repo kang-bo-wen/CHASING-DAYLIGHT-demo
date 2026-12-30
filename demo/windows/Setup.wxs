@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="逐昼 · 离乡 Demo" Language="2052" Codepage="936" Manufacturer="CobbWayne"
+           Version="1.0.2" UpgradeCode="D0851E60-F925-4FA8-BB58-0C7598914CAB">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited" SummaryCodepage="936"/>
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="已安装更高版本的逐昼。"/>
+    <MediaTemplate EmbedCab="yes" CompressionLevel="medium"/>
+    <Icon Id="Tern.ico" SourceFile="Tern.ico"/>
+    <Property Id="ARPPRODUCTICON" Value="Tern.ico"/>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramMenuFolder"/>
+      <Directory Id="DesktopFolder"/>
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="INSTALLDIR" Name="ChasingDaylightDemo">
+          <Component Id="Launcher" Guid="D22D1E95-F11C-46A2-AA78-7713283FAAB7" Win64="yes">
+            <File Id="GameExe" Source="app\Departure.exe">
+              <Shortcut Id="DesktopLink" Directory="DesktopFolder" Name="逐昼 · 离乡" WorkingDirectory="INSTALLDIR" Icon="Tern.ico" Advertise="no"/>
+              <Shortcut Id="MenuLink" Directory="ProgramMenuFolder" Name="逐昼 · 离乡" WorkingDirectory="INSTALLDIR" Icon="Tern.ico" Advertise="no"/>
+            </File>
+            <RegistryValue Root="HKCU" Key="Software\CobbWayne\Departure" Name="Installed" Type="integer" Value="1" KeyPath="yes"/>
+            <RemoveFolder Id="RemoveInstall" On="uninstall"/>
+          </Component>
+          <?include Files.wxi?>
+        </Directory>
+      </Directory>
+    </Directory>
+    <Feature Id="Game" Title="逐昼" Level="1">
+      <ComponentRef Id="Launcher"/>
+      <ComponentGroupRef Id="Content"/>
+    </Feature>
+  </Product>
+  <Fragment><ComponentGroup Id="Content"><?include Components.wxi?></ComponentGroup></Fragment>
+</Wix>

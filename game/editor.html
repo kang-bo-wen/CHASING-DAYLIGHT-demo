@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>逐昼 · 关卡编辑器</title><link rel="stylesheet" href="./studio.css"><link rel="stylesheet" href="./workspace.css">
+</head>
+<body class="workspace charts" data-tab="chart">
+<header class="bar">
+  <nav><a class="brand" href="../"><svg viewBox="0 0 44 32" width="42" height="31" aria-hidden="true"><path fill="#efb477" d="M30 3a9 9 0 0 1 8 13H22A9 9 0 0 1 30 3Z"/><path fill="currentColor" d="M0 7 17 13 22 19 41 8 30 19 24 21 19 28 18 21Z"/><path fill="#779d9f" d="M0 20h13l3 3H6zm28 1h14l-5 2H26z"/></svg>逐昼</a><strong id="levelHeading"></strong><small id="dirty"></small></nav>
+  <div class="actions">
+    <button id="new">＋ 新建</button><button id="open">打开</button>
+    <button id="save" class="primary" disabled>保存关卡</button>
+    <a class="link" href="../" target="_blank">迁徙地图 ↗</a>
+  </div>
+</header>
+<section id="emptyEditor" class="paper" hidden>
+  <h2>新建第一关</h2>
+  <p>为角色选择音乐，定好游玩范围，就可以开始排谱。</p>
+  <div class="actions"><button class="primary" id="createFirst">新建关卡</button><button id="openFirst">导入关卡包</button></div>
+</section>
+<div class="switch">
+  <nav id="tabs" aria-label="编辑关卡">
+    <button data-page="song">音乐与范围</button><button data-page="chart">谱面</button>
+    <button data-page="art">美术</button><button data-page="station">站点</button>
+  </nav>
+  <output id="status" role="status"></output>
+</div>
+<section class="setup" id="songPage" hidden>
+  <div class="paper">
+    <h2>关卡音乐</h2>
+    <label>关卡名称（文件与地图共用）<input id="title" maxlength="80" required></label>
+    <div class="spread"><strong id="songName"></strong><button id="replaceSong">更换音乐</button></div>
+    <div class="pair"><label>BPM<input id="bpm" type="number" min="30" max="400" step="any"></label><label>首拍偏移（秒）<input id="phase" type="number" step="any"></label></div>
+    <label>开局高度<input id="spawn" type="number" min="147" max="595" step="1"></label>
+  </div>
+  <div class="paper">
+    <div class="spread"><h2>游玩范围</h2><output id="length"></output></div>
+    <div class="track"><span id="segment"></span><input id="songSeek" type="range" min="0" step="any" aria-label="整曲进度"></div>
+    <div class="spread"><output id="songTime"></output><button id="sample">试听</button></div>
+    <div class="pair">
+      <label>起点（秒）<input id="start" type="number" step="any" min="0"><button id="markStart">设为当前时间</button></label>
+      <label>终点（秒）<input id="end" type="number" step="any" min="0"><button id="markEnd">设为当前时间</button></label>
+    </div>
+    <div class="actions"><button id="fullSong">使用整首</button><button id="sampleRange">试听选段</button><button class="primary" data-go="chart">开始排谱 →</button></div>
+    <small id="outside"></small>
+  </div>
+</section>
+<main class="studio" id="chartPage">
+  <aside class="panel left">
+    <h2>飞行文字</h2>
+    <button id="addEvent" disabled>＋ 在游标处添加</button>
+    <select id="eventFilter" aria-label="筛选飞行文字"><option value="">全部飞行文字</option><option value="dialogue">角色对话</option><option value="narration">旁白</option><option value="title">居中片名</option><option value="lyrics">道具歌词</option></select>
+      <div id="events" aria-label="对话、旁白和片名"></div>
+
+  </aside>
+  <section class="center">
+    <div class="canvas-bar">
+        <div class="actions">
+          <button id="audition">试听</button><button id="hand" class="primary" title="从游标飞到关卡结束">试飞</button><button id="pilot" title="从游标搜索到关卡结束">人机试飞</button>
+          <button id="stop" disabled>■ 停止</button>
+          <button id="undo" title="撤销" aria-label="撤销">↶</button><button id="redo" title="重做" aria-label="重做">↷</button>
+        </div>
+        <output id="position">0:00.000</output>
+      </div>
+      <div class="screen" id="screen">
+        <canvas id="canvas" width="1280" height="720" tabindex="0" aria-label="关卡编辑画布"></canvas>
+        <div id="menu" class="context" hidden></div>
+      </div>
+      <div class="timeline">
+        <div class="seek"><button id="back" title="后退 10 毫秒" aria-label="后退">‹</button>
+          <input type="range" id="seek" min="0" step="any" aria-label="时间线游标">
+          <button id="forward" title="前进 10 毫秒" aria-label="前进">›</button>
+          <input type="number" id="time" min="0" step=".001" aria-label="游标秒数">
+        </div>
+        <div class="options">
+          <label class="inline"><input id="snap" type="checkbox" checked>吸附</label>
+          <label class="inline">网格<select id="division"><option value="1">1 拍</option><option value="2" selected>1/2 拍</option><option value="4">1/4 拍</option><option value="8">1/8 拍</option></select></label>
+          <label class="inline">视野<select id="zoom"><option value="4">4 秒</option><option value="8" selected>8 秒</option><option value="16">16 秒</option><option value="32">32 秒</option></select></label>
+          <label class="inline">试飞高度<input id="height" type="number" step="1"></label>
+          <button id="setStartHeight">设为开局高度</button>
+        </div>
+      </div>
+
+    <div class="spread" id="summary"><small id="levelSummary"></small><small id="chartInfo"></small></div>
+  </section>
+  <aside class="panel right" aria-labelledby="toolHeading">
+      <div class="spread"><h2 id="toolHeading">Patterns</h2><small>本关道具</small></div>
+      <button id="newPattern" disabled>＋ 新建 Pattern</button>
+      <div id="patternList"></div>
+      <p id="patternHint" class="studio-note"></p>
+      <div class="panel-heading"><h3>选中项</h3><output id="count"></output></div>
+      <div class="actions compact">
+        <button id="batchSelect" aria-pressed="false" title="点击逐个增减，拖动框选">批量选择</button>
+        <button id="copy">复制</button><button id="paste">粘贴</button><button id="remove">删除</button>
+      </div>
+      <div id="inspector"></div>
+      <button id="storePattern" hidden>存为新 Pattern</button>
+    </aside>
+
+</main>
+<section class="artboard" id="artPage" hidden>
+  <section class="viewer">
+    <div class="spread"><div class="modes" id="artTabs"><button id="backgroundTab" aria-pressed="true">背景美术</button><button id="weatherTab" aria-pressed="false">前景美术</button></div>
+      <div id="modes" class="actions">
+          <button id="review" hidden title="依次试听每次换画前后各三秒">▶ 连看衔接</button>
+          <div class="modes"><button id="raw" aria-pressed="true">原画</button><button id="animated">单景动画</button><button id="overlay" aria-pressed="false">完整预览</button></div>
+        </div>
+      </div>
+
+      <div class="print">
+        <canvas id="backgroundPreview" width="1280" height="720" tabindex="0" aria-label="原画与谱面预览"></canvas>
+        <div id="empty" hidden>默认深色舞台</div>
+      </div>
+      <div class="transport">
+        <button id="listen" class="primary" aria-label="播放或暂停">▶</button>
+        <output id="clock">00:00.0</output>
+        <div class="scrub"><div id="markers"></div><input id="artSeek" type="range" min="0" value="0" step="any" aria-label="歌曲时间"></div>
+        <output id="total">03:00</output>
+        <button id="fly">从此试飞</button>
+      </div>
+      <section id="strip" aria-label="背景场景"></section>
+      <section id="automation" hidden>
+        <div class="spread"><strong id="trackName"></strong><div class="actions">
+          <label class="check"><input type="checkbox" id="fxSnap">吸附节拍</label>
+          <select id="curveMode" aria-label="曲线插值"><option value="smooth">平滑</option><option value="linear">直线</option><option value="step">阶梯</option></select>
+          <button id="copyCurve">复制</button><button id="pasteCurve" disabled>粘贴</button>
+        </div></div>
+        <canvas id="curve" width="1600" height="206" aria-label="前景强度曲线"></canvas>
+        <small>点击定位 · 双击加点 · 拖动调整 · 右键删点 · 复制粘贴整条曲线</small>
+      </section>
+    </section>
+
+  <aside class="desk">
+    <section id="artPanel">
+        <div id="inscription" class="spread"><h2 id="part">静态组画</h2><small id="artCount"></small></div>
+        <div id="editCue">
+          <label>画名<input id="label" maxlength="40" placeholder="选填"></label>
+          <div class="pair">
+            <label>开始时间（秒）<input id="at" type="number" min="0" step="0.001"></label>
+            <label>衔接方式<select id="mode"><option value="cut">直切</option><option value="fade">叠化</option><option value="mist">雾幕过渡</option></select></label>
+          </div>
+          <label id="fade">衔接时长（秒）<input id="duration" type="number" min="0.001" step="0.001"></label>
+          <label>场景动画<select id="animation"></select></label>
+          <label id="motionControl"><span>动画强度　<output id="motionValue"></output></span><input id="motionAmount" type="range" min="0" max="100"></label>
+          <div class="actions"><button id="loadLayer">导入分层图</button><small id="layerInfo"></small></div>
+          <input type="file" id="layerFile" accept="image/webp" hidden>
+          <div class="pair"><button id="stamp">使用游标时间</button><button id="cueListen">试听切换</button></div>
+          <div class="pair"><button id="replace">替换图片</button><button id="removeArt">移除</button></div>
+        </div>
+        <input id="file" type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden>
+        <button id="add">＋ 添加第一幅画</button>
+        <p class="studio-note">建议 16:9，每幅不超过 10 MB。单景动画仅显示选中场景，完整预览叠加前景与谱面。</p>
+
+    </section>
+    <section id="weatherPanel" hidden>
+      <div class="spread"><h2>全曲环境</h2><label class="check"><input id="showFx" type="checkbox" checked>预览特效</label></div>
+      <select id="preset" aria-label="环境预设"><option value="">选择环境预设…</option></select>
+      <div id="channels"></div>
+      <div class="pair" id="fxSettings" hidden></div>
+      <div class="spread"><strong id="fxLabel"></strong><output id="fxValue"></output></div>
+      <input type="range" id="fxAmount" min="0" max="100" aria-label="当前强度">
+      <div class="pair"><button id="addKey">游标处加点</button><button id="resetCurve">清除曲线</button></div>
+      <small>无控制点时调整全曲强度。有控制点时滑块修改游标处的强度。</small>
+    </section>
+  </aside>
+</section>
+<section class="setup" id="stationPage" hidden>
+  <div class="paper">
+    <div class="spread"><h2>航线位置</h2><label class="check"><input type="checkbox" id="enabled">在迁徙地图显示</label></div>
+    <div id="locator" title="点击设置经纬度"><img src="./world/earth.jpg" alt="世界地图"><i hidden></i></div>
+    <small>点击地图选址，或输入经纬度微调。关闭显示后仍会保留站点资料。</small>
+    <div class="pair"><label>纬度（北正南负）<input id="lat" type="number" step="any" min="-90" max="90"></label><label>经度（东正西负）<input id="lon" type="number" step="any" min="-180" max="180"></label></div>
+    <a class="link" href="../" target="_blank">查看已保存的航线 ↗</a>
+  </div>
+  <div class="paper">
+    <h2>站点资料</h2>
+    <label>航线顺序<select id="order"></select></label>
+    <label>地区<input id="region" maxlength="100"></label>
+    <label>简介<input id="description" maxlength="300"></label>
+    <label>飞行日志<textarea id="log" maxlength="3000" rows="5" placeholder="选填，留空会隐藏日志入口"></textarea></label>
+    <label class="check"><input id="publish" type="checkbox">纳入网页发布包（需拥有音乐及图片授权）</label>
+  </div>
+</section>
+<dialog id="createDialog">
+  <form id="createForm">
+    <h2 id="createHeading">新建关卡</h2>
+    <label id="roleField">角色<select id="role"></select></label>
+    <label id="newRoleField" hidden>新角色名称<input id="newRole" maxlength="32" placeholder="例如 信天翁"></label>
+    <label id="createName">关卡名称<input id="newTitle" maxlength="80" placeholder="默认使用曲名"></label>
+    <label id="songField">角色曲库<select id="songs"><option value="">从曲库选择</option></select></label>
+    <button type="button" id="audioImport">从电脑选择音频</button>
+    <small id="createHint"></small>
+    <div class="actions end"><button type="button" id="cancelNew">取消</button><button id="createLevel" class="primary">下一步 · 划定范围</button></div>
+  </form>
+</dialog>
+<dialog id="patternPicker" aria-labelledby="pickerTitle">
+  <div class="spread"><h2 id="pickerTitle">新建 Pattern</h2><button id="closePicker" aria-label="关闭">×</button></div>
+  <div class="pattern-choices"><div id="families"></div><div id="variants"></div></div>
+</dialog>
+<dialog id="dialog"><form method="dialog" id="form"><h2 id="dialogTitle"></h2><div id="fields"></div>
+    <div class="actions end"><button type="button" value="cancel">取消</button><button class="primary" value="apply">应用</button></div>
+  </form></dialog>
+  <dialog id="levelDialog"><form method="dialog" id="levelForm">
+    <h2>打开关卡</h2>
+    <label>角色<select id="openRole"></select></label>
+    <label>已保存的关卡<select id="savedLevels" required></select></label>
+    <div class="actions end">
+      <button type="button" id="browsePackage">从电脑选择</button>
+      <button value="cancel" formnovalidate>取消</button>
+      <button class="primary" id="openSaved" value="open">打开</button>
+    </div>
+  </form></dialog>
+  <input id="packageFile" type="file" accept=".notedash" hidden>
+  <input id="audioFile" type="file" accept="audio/*,.flac,.mp3,.m4a,.wav,.ogg" hidden>
+  <audio id="music" preload="metadata"></audio>
+  <script type="module" src="./editor.mjs"></script>
+</body>
+</html>

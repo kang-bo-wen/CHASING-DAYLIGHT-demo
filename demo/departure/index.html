@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src blob:; img-src 'self' blob: data:; connect-src 'self' blob:; object-src 'none'; base-uri 'none'">
+  <link rel="icon" href="data:,">
+  <title>逐昼 · 离乡</title>
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="flight.css">
+</head>
+<body class="game-page">
+  <canvas id="flight" width="1280" height="720" tabindex="-1" aria-label="离乡"></canvas>
+  <header hidden>
+    <output id="score">0</output>
+    <button id="sound" class="round" title="静音" aria-label="静音" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path id="cross" d="m16 9 6 6m-6 0 6-6"/></svg></button>
+    <button id="full" class="round" title="全屏 (F11)" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+    <button id="pause" class="round" title="暂停 (Esc)" aria-label="暂停"><svg viewBox="0 0 24 24"><path d="M9 6v12m6-12v12" stroke-width="3"/></svg></button>
+  </header>
+  <div id="touch" hidden><button id="lift">↑ 上升</button><button id="dive">↓ 俯冲</button><button id="dash">冲刺</button></div>
+  <section aria-live="polite">
+    <small>逐 昼　 /　汐</small>
+    <h1>离乡</h1>
+    <p id="status">正在准备飞行…</p>
+    <div class="actions">
+      <button id="start" hidden>开始飞行</button>
+      <button id="again" hidden>重新开始</button>
+    </div>
+    <p class="hint">W / ↑ 上升　 S / ↓ 俯冲　 空格 冲刺　 Esc 暂停</p>
+  </section>
+  <audio id="music" preload="auto"></audio>
+  <script type="module" src="./demo.mjs"></script>
+</body>
+</html>

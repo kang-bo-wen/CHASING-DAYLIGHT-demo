@@ -1,0 +1,15 @@
+body { background:#09131d; }
+section { position:fixed; inset:0; display:grid; align-content:center; justify-items:center;
+  background:linear-gradient(155deg,#091822c9,#080f19dc); backdrop-filter:blur(9px); z-index:4; }
+small { color:#f6c598; font-size:15px; letter-spacing:.28em; }
+h1 { font:normal clamp(44px,8vw,88px) SimSun,serif; letter-spacing:.24em; padding-left:.24em; margin:2vh 0 0; }
+#status { line-height:1.6; letter-spacing:.12em; color:#e6f4f3; }
+#score { font:500 18px Consolas,monospace; padding:6px 10px; }
+.hint { margin:5vh 12px 0; line-height:2; font-size:14px; text-align:center; }
+.actions:empty {display:none}
+header { pointer-events:none; }
+header button { pointer-events:auto; }
+body[data-state="playing"] header button { opacity:.54; }
+body[data-state="playing"] header button:hover { opacity:1; }
+@media (max-height:450px) { .actions,.hint { margin-top:9px; } }
+

@@ -1,0 +1,10 @@
+# Local authoring data
+/characters/*/levels/*
+/characters/*/music/*
+/game/world/stations.json
+
+# Generated packages and build tools
+/.demo-build/
+/publish/
+/逐昼-Web.zip
+__pycache__/
